@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study — Amar Valiyaveetil</title>
+  <meta name="description" content="Detailed product design case study by Amar Valiyaveetil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500..800;1,9..40,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/sections.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="custom-cursor__text" id="customCursorText">View</span>
+  </div>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="wordmark" aria-label="Amar Valiyaveetil Home">
+        AMAR<span class="wordmark__dot">.</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Case Study Navigation">
+        <a href="index.html#work" class="nav-link">← All Projects</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
+          <span id="themeIcon" aria-hidden="true">◐</span>
+        </button>
+        <a href="index.html#work" class="btn btn--secondary btn--sm">Back</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="cs-main">
+    <div class="container" id="caseStudyRoot">
+      <!-- Populated dynamically by js/case-study.js -->
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <span>© 2026 Amar Valiyaveetil. All rights reserved.</span>
+      <span>Enterprise SaaS · Design Systems · AI-Native Design</span>
+      <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top">
+        Back to Top ↑
+      </button>
+    </div>
+  </footer>
+
+  <script defer src="js/core.js"></script>
+  <script defer src="js/case-study.js"></script>
+</body>
+</html>

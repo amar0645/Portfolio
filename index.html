@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amar Valiyaveetil — Enterprise SaaS &amp; AI-Native Product Designer</title>
+  <meta name="description" content="Portfolio of Amar Valiyaveetil, an Enterprise SaaS Product Designer specialising in complex product experiences, design systems, and AI-native product design." />
+  <meta name="author" content="Amar Valiyaveetil" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500..800;1,9..40,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/sections.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="custom-cursor__text" id="customCursorText">View</span>
+  </div>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#hero" class="wordmark" aria-label="Amar Valiyaveetil Home">
+        AMAR<span class="wordmark__dot">.</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation" id="desktopNav">
+        <a href="#work" class="nav-link" data-nav="work">Work</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#capabilities" class="nav-link" data-nav="capabilities">Capabilities</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
+          <span id="themeIcon" aria-hidden="true">◐</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <ul class="mobile-nav__list">
+      <li><a href="#work" class="mobile-nav__link"><span class="mobile-nav__num">02</span>Work</a></li>
+      <li><a href="#about" class="mobile-nav__link"><span class="mobile-nav__num">03</span>About</a></li>
+      <li><a href="#capabilities" class="mobile-nav__link"><span class="mobile-nav__num">04</span>Capabilities</a></li>
+      <li><a href="#contact" class="mobile-nav__link"><span class="mobile-nav__num">06</span>Contact</a></li>
+    </ul>
+    <div>
+      <p class="pg-label">Direct Contact</p>
+      <a href="mailto:amarazlam@gmail.com" class="contact-meta-link">amarazlam@gmail.com</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- SECTION 01 — HERO EXPERIENCE -->
+    <section id="hero" class="hero" aria-label="Hero Introduction">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-mouse-orb" id="heroMouseOrb" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-topbar">
+          <div class="availability-badge">
+            <span>Amar Valiyaveetil · Product Designer</span>
+          </div>
+        </div>
+
+        <h1 class="hero-headline">
+          DESIGNING <span class="accent-word">COMPLEXITY</span> INTO CLARITY.
+        </h1>
+
+        <div class="hero-split">
+          <div>
+            <p class="hero-subheadline">
+              Product thinking. Systematic design. AI-native execution.
+            </p>
+            <p class="hero-intro">
+              I'm Amar, an Enterprise SaaS Product Designer exploring the intersection of product thinking, design systems and AI-powered design workflows.
+            </p>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#work" class="btn btn--primary magnetic" data-cursor-label="Work">
+              View Selected Work <span class="btn__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="#about" class="btn btn--secondary magnetic">
+              About Me
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container" style="position: relative; z-index: 2;">
+        <div class="metrics-strip" id="metricsStrip" aria-label="Key Career Metrics">
+          <div class="metric-cell">
+            <span class="metric-cell__value" data-count="250" data-suffix="+">250+</span>
+            <span class="metric-cell__label">Institutions</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-cell__value" data-count="18" data-suffix="+">18+</span>
+            <span class="metric-cell__label">Web Applications</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-cell__value" data-count="4" data-suffix="">4</span>
+            <span class="metric-cell__label">Mobile Applications</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-cell__value" data-count="3" data-suffix="">3</span>
+            <span class="metric-cell__label">Designers Coordinated</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-cell__value" data-count="3" data-suffix="+">3+</span>
+            <span class="metric-cell__label">Years Experience</span>
+          </div>
+        </div>
+
+        <a href="#work" class="hero-scroll-cue">
+          <span class="hero-scroll-cue__line" aria-hidden="true"></span>
+          <span>Scroll to explore selected work</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 02 — SELECTED WORK -->
+    <section id="work" class="section" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-meta">
+          <span><span class="section-meta__index">02 /</span> Selected Work</span>
+          <span>Enterprise SaaS · Systems · AI · Mobile</span>
+        </div>
+
+        <div class="work-intro" data-reveal>
+          <h2 id="work-heading" class="display-heading" style="font-size: var(--text-3xl);">
+            SYSTEMS BUILT FOR SCALE.
+          </h2>
+          <p class="editorial-lead">
+            Four flagship initiatives across enterprise form architecture, multi-app design systems, AI-native workflows, and Material Design 3 mobile experiences.
+          </p>
+        </div>
+
+        <div class="work-list">
+          <article class="project-block" data-reveal>
+            <div class="project-info">
+              <div class="project-header-meta">
+                <span class="project-numeral" data-parallax="0.08">01</span>
+                <span class="project-category-tag">Enterprise SaaS / Product Design</span>
+              </div>
+              <h3 class="project-title">Admissions Application Form Builder</h3>
+              <p class="project-desc">
+                Designed a self-service, no-code admissions application form builder that enables institutions to configure application sections, fields, attachments and settings independently.
+              </p>
+              <div class="project-impact-box">
+                <p class="project-impact-box__label">Verified Impact</p>
+                <ul class="project-impact-list">
+                  <li>Reduced related monthly support queries by at least 50%.</li>
+                  <li>Reduced support queries from 20–30 to 10 or fewer.</li>
+                </ul>
+              </div>
+              <a href="case-study.html?project=project-01" class="btn btn--secondary btn--sm magnetic" data-cursor-label="Inspect">
+                Open Case Study <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="project-visual" aria-label="Admissions Form Builder Image Placeholder">
+              <div class="project-image-slot">
+                <!-- Replace with: <img src="assets/project-01.png" alt="Admissions Application Form Builder interface" class="project-image-slot__img" /> -->
+                <div class="project-image-slot__content">
+                  <span class="project-image-slot__badge">Image Placeholder · 01</span>
+                  <p class="project-image-slot__title">Admissions Application Form Builder</p>
+                  <p class="project-image-slot__hint">Add <code>assets/project-01.png</code> (recommended 1600×1000px)</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-block project-block--reversed" data-reveal>
+            <div class="project-info">
+              <div class="project-header-meta">
+                <span class="project-numeral" data-parallax="0.08">02</span>
+                <span class="project-category-tag">Design Systems / Product Architecture</span>
+              </div>
+              <h3 class="project-title">Embase Design System</h3>
+              <p class="project-desc">
+                Established a scalable design system for the Embase enterprise ecosystem, unifying interaction patterns, design tokens, and developer handoff across products.
+              </p>
+              <div class="project-impact-box">
+                <p class="project-impact-box__label">System Scale</p>
+                <ul class="project-impact-list">
+                  <li>38 core components &amp; 14 supporting component elements.</li>
+                  <li>Design tokens and developer handoff specifications.</li>
+                  <li>Adoption across 18+ applications; rollout underway in 6 additional applications.</li>
+                </ul>
+              </div>
+              <a href="case-study.html?project=project-02" class="btn btn--secondary btn--sm magnetic" data-cursor-label="Inspect">
+                Open Case Study <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="project-visual" aria-label="Embase Design System Image Placeholder">
+              <div class="project-image-slot">
+                <!-- Replace with: <img src="assets/project-02.png" alt="Embase Design System tokens and components" class="project-image-slot__img" /> -->
+                <div class="project-image-slot__content">
+                  <span class="project-image-slot__badge">Image Placeholder · 02</span>
+                  <p class="project-image-slot__title">Embase Design System</p>
+                  <p class="project-image-slot__hint">Add <code>assets/project-02.png</code> (recommended 1600×1000px)</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-block" data-reveal>
+            <div class="project-info">
+              <div class="project-header-meta">
+                <span class="project-numeral" data-parallax="0.08">03</span>
+                <span class="project-category-tag">AI / Product Design Innovation</span>
+              </div>
+              <h3 class="project-title">AI-Native Product Design Workflow</h3>
+              <p class="project-desc">
+                Built an AI-native design workflow using Claude Design, embedding the Embase Design System, reusable component patterns, product context and structured prompting to generate, refine and validate interactive product experiences.
+              </p>
+              <div class="project-impact-box">
+                <p class="project-impact-box__label">Verified Impact</p>
+                <ul class="project-impact-list">
+                  <li>Team sprint throughput increased from 20–25 to nearly 50 tasks per two-week sprint.</li>
+                </ul>
+              </div>
+              <a href="case-study.html?project=project-03" class="btn btn--secondary btn--sm magnetic" data-cursor-label="Inspect">
+                Open Case Study <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="project-visual" aria-label="AI-Native Product Design Workflow Image Placeholder">
+              <div class="project-image-slot">
+                <!-- Replace with: <img src="assets/project-03.png" alt="AI-Native Product Design Workflow using Claude Design" class="project-image-slot__img" /> -->
+                <div class="project-image-slot__content">
+                  <span class="project-image-slot__badge">Image Placeholder · 03</span>
+                  <p class="project-image-slot__title">AI-Native Product Design Workflow</p>
+                  <p class="project-image-slot__hint">Add <code>assets/project-03.png</code> (recommended 1600×1000px)</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-block project-block--reversed" data-reveal>
+            <div class="project-info">
+              <div class="project-header-meta">
+                <span class="project-numeral" data-parallax="0.08">04</span>
+                <span class="project-category-tag">Mobile UX / Flutter / Material Design 3</span>
+              </div>
+              <h3 class="project-title">Mobile Product Experience</h3>
+              <p class="project-desc">
+                Contributed to mobile experiences for Student and Mentor applications and drove the Embase Mobile Design System using Flutter foundations and Google Material Design 3 principles.
+              </p>
+              <div class="project-impact-box">
+                <p class="project-impact-box__label">Impact Context</p>
+                <ul class="project-impact-list">
+                  <li>During the period of product improvements, Google Play ratings increased from 2.9 to 4.0.</li>
+                  <li>Downloads grew from 50K to 100K+.</li>
+                </ul>
+              </div>
+              <a href="case-study.html?project=project-04" class="btn btn--secondary btn--sm magnetic" data-cursor-label="Inspect">
+                Open Case Study <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="project-visual" aria-label="Mobile Product Experience Image Placeholder">
+              <div class="project-image-slot">
+                <!-- Replace with: <img src="assets/project-04.png" alt="Student and Mentor Mobile Product Experience" class="project-image-slot__img" /> -->
+                <div class="project-image-slot__content">
+                  <span class="project-image-slot__badge">Image Placeholder · 04</span>
+                  <p class="project-image-slot__title">Mobile Product Experience</p>
+                  <p class="project-image-slot__hint">Add <code>assets/project-04.png</code> (recommended 1600×1000px)</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 — ABOUT ME -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-meta">
+          <span><span class="section-meta__index">03 /</span> About Me</span>
+          <span>Journey · Philosophy · Craft</span>
+        </div>
+
+        <div class="about-grid">
+          <div data-reveal>
+            <h2 id="about-heading" class="about-headline">
+              NOT JUST INTERFACES. I DESIGN HOW PRODUCTS WORK.
+            </h2>
+          </div>
+
+          <div data-reveal>
+            <div class="about-bio">
+              <p>I'm Amar Valiyaveetil, a Product Designer specialising in Enterprise SaaS.</p>
+              <p>I enjoy understanding complex systems, uncovering user needs and transforming complicated workflows into intuitive product experiences.</p>
+              <p>My approach combines UX research, product thinking, design-system architecture and AI-native workflows.</p>
+              <p>I believe great design is not just about how a product looks, but how intelligently it works.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Width Prominent Career & Craft Showcase -->
+        <div class="about-showcase" data-reveal>
+          <div class="career-prominent" aria-label="Career Journey">
+            <div class="career-prominent__head">
+              <span class="pg-label" style="margin-bottom: 0;">Professional Journey</span>
+              <span class="career-console__hint">2023 — Present · Select Milestone</span>
+            </div>
+
+            <div class="career-cards" role="tablist" aria-label="Career Milestones">
+              <button type="button" class="career-card" data-career="2023" role="tab" aria-selected="false">
+                <div class="career-card__top">
+                  <span class="career-card__year">2023</span>
+                  <span class="journey-node__tag">October 2023</span>
+                </div>
+                <h3 class="career-card__role">UI/UX Designer — Emdot Mincetech</h3>
+                <p class="career-card__desc">Joined Emdot Mincetech, designing enterprise institutional workflows, web applications, and mobile experiences.</p>
+              </button>
+
+              <button type="button" class="career-card is-active" data-career="2026" role="tab" aria-selected="true">
+                <div class="career-card__top">
+                  <span class="career-card__year">2026</span>
+                  <span class="journey-node__tag journey-node__tag--live">March 2026 · Current</span>
+                </div>
+                <h3 class="career-card__role">Product Designer — Embase Pro Suit</h3>
+                <p class="career-card__desc">Transitioned to Embase Pro Suit, driving product architecture, the Embase Design System, and AI-native design workflows.</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="craft-prominent" aria-label="Interactive Craft and Stack Explorer">
+            <div class="craft-prominent__left">
+              <span class="pg-label">Craft &amp; Stack Explorer</span>
+              <div class="craft-grid-btns" id="craftNodes">
+                <button type="button" class="craft-tile is-active" data-craft="saas"><span class="craft-tile__num">01</span><span>Enterprise SaaS</span></button>
+                <button type="button" class="craft-tile" data-craft="systems"><span class="craft-tile__num">02</span><span>Design Systems</span></button>
+                <button type="button" class="craft-tile" data-craft="ai"><span class="craft-tile__num">03</span><span>Claude Design</span></button>
+                <button type="button" class="craft-tile" data-craft="mobile"><span class="craft-tile__num">04</span><span>Flutter / MD3</span></button>
+                <button type="button" class="craft-tile" data-craft="ia"><span class="craft-tile__num">05</span><span>Info Architecture</span></button>
+                <button type="button" class="craft-tile" data-craft="figma"><span class="craft-tile__num">06</span><span>Figma &amp; Tokens</span></button>
+              </div>
+            </div>
+
+            <div class="craft-spotlight" id="craftInspector">
+              <span class="craft-inspector__kicker">Area of Expertise · 01</span>
+              <h3 class="craft-spotlight__title">Enterprise SaaS</h3>
+              <p class="craft-spotlight__text">Simplifying complex institutional workflows across 250+ institutions and 18+ web applications.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — DESIGN CAPABILITIES -->
+    <section id="capabilities" class="section" aria-labelledby="capabilities-heading">
+      <div class="container">
+        <div class="section-meta">
+          <span><span class="section-meta__index">04 /</span> Design Capabilities</span>
+          <span>Interactive Capability Matrix</span>
+        </div>
+
+        <h2 id="capabilities-heading" class="display-heading" style="font-size: var(--text-3xl); margin-bottom: var(--space-8);" data-reveal>
+          SYSTEMATIC EXECUTION.
+        </h2>
+
+        <div class="capabilities-list" id="capabilitiesList">
+          <div class="capability-item is-open">
+            <button type="button" class="capability-trigger" aria-expanded="true" aria-controls="cap-panel-1">
+              <span class="capability-num">01</span>
+              <span class="capability-title">Product Design</span>
+              <span class="capability-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="capability-panel" id="cap-panel-1"><div class="capability-panel__inner"><div class="capability-panel__content">
+              <p style="color: var(--text-secondary);">Enterprise SaaS, UX strategy, interaction design, information architecture and complex workflows—translating institutional rules into clear, self-service interfaces.</p>
+              <div class="tag-cloud"><span class="tag-item">UX Strategy</span><span class="tag-item">Complex Workflows</span><span class="tag-item">Interaction Design</span><span class="tag-item">Information Architecture</span></div>
+            </div></div></div>
+          </div>
+
+          <div class="capability-item">
+            <button type="button" class="capability-trigger" aria-expanded="false" aria-controls="cap-panel-2">
+              <span class="capability-num">02</span>
+              <span class="capability-title">Research &amp; Discovery</span>
+              <span class="capability-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="capability-panel" id="cap-panel-2"><div class="capability-panel__inner"><div class="capability-panel__content">
+              <p style="color: var(--text-secondary);">User interviews, requirements discovery, usability testing and prototype validation to ground every architectural decision in real operational needs.</p>
+              <div class="tag-cloud"><span class="tag-item">User Interviews</span><span class="tag-item">Requirements Discovery</span><span class="tag-item">Usability Testing</span><span class="tag-item">Prototype Validation</span></div>
+            </div></div></div>
+          </div>
+
+          <div class="capability-item">
+            <button type="button" class="capability-trigger" aria-expanded="false" aria-controls="cap-panel-3">
+              <span class="capability-num">03</span>
+              <span class="capability-title">Design Systems</span>
+              <span class="capability-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="capability-panel" id="cap-panel-3"><div class="capability-panel__inner"><div class="capability-panel__content">
+              <p style="color: var(--text-secondary);">Design-system architecture, design tokens, component libraries and developer handoff specifications built to scale across 18+ web and 4 mobile applications.</p>
+              <div class="tag-cloud"><span class="tag-item">Design Tokens</span><span class="tag-item">38 Core Components</span><span class="tag-item">Dev Handoff Specs</span><span class="tag-item">Material Design 3</span></div>
+            </div></div></div>
+          </div>
+
+          <div class="capability-item">
+            <button type="button" class="capability-trigger" aria-expanded="false" aria-controls="cap-panel-4">
+              <span class="capability-num">04</span>
+              <span class="capability-title">AI-Native Design</span>
+              <span class="capability-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="capability-panel" id="cap-panel-4"><div class="capability-panel__inner"><div class="capability-panel__content">
+              <p style="color: var(--text-secondary);">Claude Design workflows, structured prompting, product-context integration and interactive prototyping to accelerate sprint throughput without sacrificing system fidelity.</p>
+              <div class="tag-cloud"><span class="tag-item">Claude Design</span><span class="tag-item">Structured Prompting</span><span class="tag-item">Context Integration</span><span class="tag-item">Interactive Prototyping</span></div>
+            </div></div></div>
+          </div>
+
+          <div class="capability-item">
+            <button type="button" class="capability-trigger" aria-expanded="false" aria-controls="cap-panel-5">
+              <span class="capability-num">05</span>
+              <span class="capability-title">Leadership &amp; Collaboration</span>
+              <span class="capability-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="capability-panel" id="cap-panel-5"><div class="capability-panel__inner"><div class="capability-panel__content">
+              <p style="color: var(--text-secondary);">Coordinating three UI/UX designers through design reviews, work allocation, mentoring, stakeholder collaboration and Agile delivery.</p>
+              <div class="tag-cloud"><span class="tag-item">Design Reviews</span><span class="tag-item">Mentoring</span><span class="tag-item">Work Allocation</span><span class="tag-item">Agile Delivery</span></div>
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — DESIGN PHILOSOPHY -->
+    <section id="philosophy" class="section" aria-labelledby="philosophy-heading">
+      <div class="container">
+        <div class="section-meta">
+          <span><span class="section-meta__index">05 /</span> Design Philosophy</span>
+          <span>6 Core Principles</span>
+        </div>
+
+        <h2 id="philosophy-heading" class="sr-only">Design Philosophy Principles</h2>
+
+        <ol class="philosophy-list" data-reveal>
+          <li class="philosophy-row"><span class="philosophy-row__num">01</span><span class="philosophy-row__text">Understand before designing.</span></li>
+          <li class="philosophy-row"><span class="philosophy-row__num">02</span><span class="philosophy-row__text">Simplify complexity.</span></li>
+          <li class="philosophy-row"><span class="philosophy-row__num">03</span><span class="philosophy-row__text">Design systems over isolated screens.</span></li>
+          <li class="philosophy-row"><span class="philosophy-row__num">04</span><span class="philosophy-row__text">Functionality before decoration.</span></li>
+          <li class="philosophy-row"><span class="philosophy-row__num">05</span><span class="philosophy-row__text">Research before assumptions.</span></li>
+          <li class="philosophy-row"><span class="philosophy-row__num">06</span><span class="philosophy-row__text">AI as a design collaborator, not a replacement for thinking.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 07 — CONTACT / CALL TO ACTION -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-meta">
+          <span><span class="section-meta__index">06 /</span> Contact</span>
+          <span>Let's Collaborate</span>
+        </div>
+
+        <h2 id="contact-heading" class="contact-headline" data-reveal>
+          HAVE A COMPLEX PROBLEM? LET'S DESIGN A BETTER SOLUTION.
+        </h2>
+        <p class="contact-sub" data-reveal>
+          I'm always interested in meaningful product challenges, design conversations and opportunities to build better digital experiences.
+        </p>
+
+        <div class="contact-actions" data-reveal>
+          <a href="mailto:amarazlam@gmail.com" class="btn btn--accent magnetic">
+            Let's Talk <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://linkedin.com/in/amarvaliyaveetil" target="_blank" rel="noopener noreferrer" class="btn btn--secondary magnetic">
+            Connect on LinkedIn <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="assets/Amar-Valiyaveetil-Resume.pdf" download="Amar-Valiyaveetil-Resume.pdf" class="btn btn--secondary magnetic" id="downloadResumeBtn">
+            Download Resume <span class="btn__arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="contact-meta-grid">
+          <div>
+            <p class="contact-meta-label">Email</p>
+            <div class="contact-meta-row">
+              <a href="mailto:amarazlam@gmail.com" class="contact-meta-link">amarazlam@gmail.com</a>
+              <button type="button" class="copy-icon-btn" data-copy="amarazlam@gmail.com" aria-label="Copy email address" title="Copy email">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <p class="contact-meta-label">LinkedIn</p>
+            <div class="contact-meta-row">
+              <a href="https://linkedin.com/in/amarvaliyaveetil" target="_blank" rel="noopener noreferrer" class="contact-meta-link">
+                linkedin.com/in/amarvaliyaveetil
+              </a>
+              <button type="button" class="copy-icon-btn" data-copy="https://linkedin.com/in/amarvaliyaveetil" aria-label="Copy LinkedIn URL" title="Copy LinkedIn URL">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <span>© 2026 Amar Valiyaveetil. All rights reserved.</span>
+      <span>Enterprise SaaS · Design Systems · AI-Native Design</span>
+      <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top">
+        Back to Top ↑
+      </button>
+    </div>
+  </footer>
+
+  <div class="case-modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle" aria-hidden="true">
+    <div class="case-modal__panel">
+      <div class="case-modal__header">
+        <span class="project-category-tag" id="caseModalCategory">Case Study</span>
+        <button type="button" class="btn btn--secondary btn--sm" id="closeCaseModal" aria-label="Close case study">
+          Close ✕
+        </button>
+      </div>
+      <div id="caseModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/core.js"></script>
+  <script defer src="js/interactive.js"></script>
+</body>
+</html>
