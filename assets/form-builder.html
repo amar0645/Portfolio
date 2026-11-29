@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>Application Master — No-Code Form Builder Animation</title>
+<style>
+  :root {
+    --navy: #0f1c2e;
+    --navy-hover: #1b2d45;
+    --blue: #0088ff;
+    --blue-light: #e8f3ff;
+    --blue-border: #3b82f6;
+    --green: #10b981;
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --canvas-group: #eef1f5;
+    --field-disabled: #e6eaef;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --text-light: #94a3b8;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: #0e0e10;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #stage {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    flex-shrink: 0;
+    transform-origin: center center;
+  }
+
+  /* App Shell */
+  .app-shell {
+    display: flex;
+    width: 1280px;
+    height: 720px;
+  }
+
+  /* Left Icon Sidebar */
+  .sidebar {
+    width: 52px;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .nav-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    position: relative;
+  }
+
+  .nav-icon.active {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+  }
+
+  .nav-spacer {
+    flex: 1;
+  }
+
+  /* Main Area */
+  .main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #ffffff;
+  }
+
+  /* Top Header */
+  .top-header {
+    height: 46px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    background: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .top-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-muted);
+  }
+
+  /* Page Header & Stepper */
+  .page-header {
+    padding: 12px 24px 0 24px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .breadcrumb .link {
+    color: var(--blue);
+    font-weight: 500;
+  }
+
+  .page-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+    letter-spacing: -0.2px;
+  }
+
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid transparent;
+    font-weight: 500;
+  }
+
+  .step-num {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #94a3b8;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+    font-weight: 600;
+  }
+
+  .step.active .step-num {
+    background: var(--blue);
+  }
+
+  /* Subheader Banner */
+  .sub-banner {
+    padding: 12px 24px 10px 24px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .sub-banner h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+
+  .sub-banner p {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  /* 3-Column Builder Workspace */
+  .workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 230px 1fr 228px;
+    gap: 14px;
+    padding: 12px 20px 14px 20px;
+    background: #f4f6f9;
+    min-height: 0;
+  }
+
+  .panel {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  /* Left Sections Panel */
+  .sections-panel {
+    padding: 14px 12px;
+  }
+
+  .panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+    padding-left: 2px;
+  }
+
+  .sections-list {
+    position: relative;
+    flex: 1;
+  }
+
+  .section-item {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 40px;
+    border-radius: 7px;
+    background: #f8fafc;
+    border: 1px solid #eef2f6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #334155;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    will-change: transform, box-shadow;
+  }
+
+  .section-item .sec-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .grip-dots {
+    display: grid;
+    grid-template-columns: repeat(2, 3px);
+    gap: 2px;
+    opacity: 0.35;
+  }
+
+  .grip-dots span {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .section-item.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(0, 136, 255, 0.25);
+  }
+
+  .section-item.active .grip-dots {
+    opacity: 0.7;
+  }
+
+  .section-item.hovered {
+    border-color: #cbd5e1;
+    background: #ffffff;
+  }
+
+  .section-item.hovered .grip-dots {
+    opacity: 0.8;
+    color: var(--blue);
+  }
+
+  .section-item.dragging {
+    z-index: 40;
+    background: #ffffff;
+    border: 1.5px solid var(--blue);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+  }
+
+  .section-placeholder {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 40px;
+    border-radius: 7px;
+    border: 1.5px dashed var(--blue-border);
+    background: rgba(59, 130, 246, 0.07);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Center Canvas */
+  .canvas-panel {
+    padding: 14px 18px;
+    position: relative;
+  }
+
+  .canvas-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .canvas-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .canvas-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .status-pill {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #15803d;
+    transition: all 0.2s ease;
+  }
+
+  .status-pill.hidden-state {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  .save-btn {
+    background: var(--blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 136, 255, 0.25);
+  }
+
+  .drag-hint {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 10px;
+  }
+
+  .canvas-body {
+    transition: opacity 0.25s ease, filter 0.25s ease;
+  }
+
+  .canvas-body.section-disabled {
+    opacity: 0.42;
+    filter: grayscale(0.45);
+  }
+
+  .group-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+  }
+
+  .fields-container {
+    background: var(--canvas-group);
+    border-radius: 9px;
+    padding: 10px;
+    position: relative;
+    height: 196px;
+    margin-bottom: 12px;
+  }
+
+  .field-card {
+    position: absolute;
+    width: calc(50% - 15px);
+    height: 38px;
+    border-radius: 6px;
+    background: var(--field-disabled);
+    border: 1px solid #d8dee6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 11px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    will-change: transform, box-shadow;
+  }
+
+  .field-card.enabled {
+    background: #ffffff;
+    border-color: #dbe2ea;
+    color: #1e293b;
+  }
+
+  .field-card.selected {
+    background: var(--blue-light);
+    border: 1.5px solid var(--blue-border);
+    color: #0f172a;
+    font-weight: 600;
+  }
+
+  .field-card.hovered {
+    border-color: #93c5fd;
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.12);
+  }
+
+  .field-card.dragging {
+    z-index: 45;
+    background: #ffffff;
+    border: 1.5px solid var(--blue);
+    color: #0f172a;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
+  }
+
+  .field-placeholder {
+    position: absolute;
+    width: calc(50% - 15px);
+    height: 38px;
+    border-radius: 6px;
+    border: 1.5px dashed var(--blue-border);
+    background: rgba(59, 130, 246, 0.08);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .req-star {
+    color: #ef4444;
+    margin-left: 1px;
+  }
+
+  .address-container {
+    background: var(--canvas-group);
+    border-radius: 9px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .static-field {
+    height: 38px;
+    border-radius: 6px;
+    background: var(--field-disabled);
+    border: 1px solid #d8dee6;
+    display: flex;
+    align-items: center;
+    padding: 0 11px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+  }
+
+  .static-field.enabled {
+    background: #ffffff;
+    color: #1e293b;
+  }
+
+  /* Right Properties Column */
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .prop-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .prop-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+
+  .selected-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  .selected-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+    font-size: 12px;
+    color: #334155;
+    font-weight: 500;
+    gap: 8px;
+  }
+
+  .toggle-switch {
+    width: 36px;
+    height: 20px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+
+  .toggle-switch.on-green {
+    background: var(--green);
+  }
+
+  .toggle-switch.on-blue {
+    background: var(--blue);
+  }
+
+  .toggle-knob {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .toggle-switch.on-green .toggle-knob,
+  .toggle-switch.on-blue .toggle-knob {
+    transform: translateX(16px);
+  }
+
+  .prop-note {
+    font-size: 10.5px;
+    line-height: 1.35;
+    color: #64748b;
+    margin-top: 6px;
+  }
+
+  /* Toast / Action Pill for Case Study Clarity */
+  .action-badge {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 80;
+    letter-spacing: 0.1px;
+  }
+
+  /* Vector Mouse Cursor */
+  #cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+    z-index: 100;
+    transform-origin: 4px 4px;
+    filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.35));
+  }
+
+  #click-ring {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--blue);
+    pointer-events: none;
+    z-index: 99;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+<div class="app-shell">
+  <!-- Left Icon Sidebar -->
+  <aside class="sidebar">
+    <div class="nav-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    </div>
+    <div class="nav-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    </div>
+    <div class="nav-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
+    <div class="nav-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+    </div>
+    <div class="nav-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    </div>
+    <div class="nav-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+    </div>
+    <div class="nav-spacer"></div>
+    <div class="nav-icon active">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </div>
+    <div class="nav-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-area">
+    <header class="top-header">
+      <div class="top-left">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <span>Application Master</span>
+      </div>
+      <div class="top-right">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+      </div>
+    </header>
+
+    <div class="page-header">
+      <div class="breadcrumb">
+        <span>←</span>
+        <span class="link">Admission Cycles</span>
+        <span>›</span>
+        <span>PG admission 2026-27</span>
+      </div>
+      <div class="page-title">PG admission 2026-27</div>
+      <div class="stepper">
+        <div class="step"><span class="step-num">1</span>Basic Details</div>
+        <div class="step"><span class="step-num">2</span>Programme Selection</div>
+        <div class="step"><span class="step-num">3</span>Eligibility</div>
+        <div class="step"><span class="step-num">4</span>Fee Structure</div>
+        <div class="step active"><span class="step-num">5</span>Application Form</div>
+        <div class="step"><span class="step-num">6</span>Bonus Index</div>
+        <div class="step"><span class="step-num">7</span>Print Settings</div>
+      </div>
+    </div>
+
+    <div class="sub-banner">
+      <h2>Application Form</h2>
+      <p>This section allows administrators to customize application forms by configuring fields, sections, and settings to streamline the admission process.</p>
+    </div>
+
+    <!-- 3-Column Builder Workspace -->
+    <div class="workspace">
+      <!-- Sections Column -->
+      <section class="panel sections-panel">
+        <div class="panel-title">Sections</div>
+        <div class="sections-list" id="sections-list">
+          <div class="section-placeholder" id="sec-placeholder"></div>
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Form Canvas Column -->
+      <section class="panel canvas-panel">
+        <div class="canvas-header">
+          <div class="canvas-title-wrap">
+            <div class="canvas-title">Personal Details</div>
+            <span class="status-pill" id="sec-status-pill">Visible to Applicants</span>
+          </div>
+          <button class="save-btn">Save</button>
+        </div>
+        <div class="drag-hint">Drag and drop to reorder fields.</div>
+        <div class="canvas-body" id="canvas-body">
+          <div class="group-label">Personal Details</div>
+          <div class="fields-container" id="fields-container">
+            <div class="field-placeholder" id="field-placeholder"></div>
+            <!-- Populated by JS -->
+          </div>
+          <div class="group-label">Address</div>
+          <div class="address-container">
+            <div class="static-field enabled">Address Line 1<span class="req-star">*</span></div>
+            <div class="static-field">Address Line 2</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Properties Column -->
+      <aside class="right-col">
+        <div class="prop-card">
+          <h3>Field Properties</h3>
+          <div class="selected-meta">Selected Field</div>
+          <div class="selected-name" id="selected-field-name">Full Name</div>
+
+          <div class="toggle-row">
+            <span>Mandatory</span>
+            <div class="toggle-switch on-blue" id="toggle-mandatory"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="toggle-row">
+            <span>Disabled</span>
+            <div class="toggle-switch" id="toggle-disabled"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="toggle-row">
+            <span>Lock</span>
+            <div class="toggle-switch" id="toggle-lock"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="prop-note">*Fields that are disabled will not be visible to students in the application portal.</div>
+        </div>
+
+        <div class="prop-card" style="flex:1;">
+          <h3>Section Settings</h3>
+          <div class="toggle-row" style="margin-top:8px;">
+            <span style="line-height:1.3;">Include this section in the application</span>
+            <div class="toggle-switch on-green" id="toggle-include"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="toggle-row">
+            <span>Can skip this section</span>
+            <div class="toggle-switch" id="toggle-skip"><div class="toggle-knob"></div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="action-badge" id="action-badge">Reordering Sections</div>
+<div id="click-ring"></div>
+<div id="cursor">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+    <path d="M5 3L19 12L12.5 13.5L9.5 20L5 3Z" fill="#0f172a" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>
+</div>
+</div>
+
+<script>
+const SECTIONS_INIT = [
+  { id: 'personal', label: 'Personal Details', active: true },
+  { id: 'marks', label: 'Marks' },
+  { id: 'program', label: 'Program Preference' },
+  { id: 'additional', label: 'Additional Information' },
+  { id: 'finalize', label: 'Finalize' },
+  { id: 'guardian', label: 'Guardian Details' },
+  { id: 'photo', label: 'Personal Photo & Sign' },
+  { id: 'contact', label: 'Contact Verification' }
+];
+
+const FIELDS_INIT = [
+  { id: 'fullname', label: 'Full Name', req: true, enabled: true, selected: true },
+  { id: 'dob', label: 'Date of Birth', req: true, enabled: true },
+  { id: 'mobile', label: 'Mobile Number', req: false, enabled: false },
+  { id: 'email', label: 'Email Address', req: false, enabled: false },
+  { id: 'whatsapp', label: 'WhatsApp Number', req: false, enabled: false },
+  { id: 'gender', label: 'Gender', req: false, enabled: false },
+  { id: 'localname', label: 'Name in Local Language', req: false, enabled: false },
+  { id: 'apaar', label: 'ABC/APAAR ID', req: false, enabled: false }
+];
+
+const secListEl = document.getElementById('sections-list');
+const secPlaceholderEl = document.getElementById('sec-placeholder');
+const fieldsContainerEl = document.getElementById('fields-container');
+const fieldPlaceholderEl = document.getElementById('field-placeholder');
+const cursorEl = document.getElementById('cursor');
+const clickRingEl = document.getElementById('click-ring');
+const toggleIncludeEl = document.getElementById('toggle-include');
+const toggleMandatoryEl = document.getElementById('toggle-mandatory');
+const canvasBodyEl = document.getElementById('canvas-body');
+const statusPillEl = document.getElementById('sec-status-pill');
+const actionBadgeEl = document.getElementById('action-badge');
+
+const secEls = {};
+SECTIONS_INIT.forEach(s => {
+  const el = document.createElement('div');
+  el.className = 'section-item' + (s.active ? ' active' : '');
+  el.innerHTML = `<span class="sec-left"><span class="grip-dots"><span></span><span></span><span></span><span></span><span></span><span></span></span><span>${s.label}</span></span>` + (s.active ? '<span>›</span>' : '');
+  secListEl.appendChild(el);
+  secEls[s.id] = el;
+});
+
+const fieldEls = {};
+FIELDS_INIT.forEach(f => {
+  const el = document.createElement('div');
+  el.className = 'field-card' + (f.enabled ? ' enabled' : '') + (f.selected ? ' selected' : '');
+  el.innerHTML = `<span>${f.label}${f.req ? '<span class="req-star">*</span>' : ''}</span><span class="grip-dots"><span></span><span></span><span></span><span></span><span></span><span></span></span>`;
+  fieldsContainerEl.appendChild(el);
+  fieldEls[f.id] = el;
+});
+
+// Layout helpers
+const SEC_STEP_Y = 47;
+const FIELD_COL_W = 356; // computed dynamically if needed, let's measure
+function getSecPos(index) {
+  return { x: 0, y: index * SEC_STEP_Y };
+}
+
+function getFieldPos(index) {
+  const col = index % 2;
+  const row = Math.floor(index / 2);
+  const w = fieldsContainerEl.clientWidth - 20;
+  const colW = (w - 10) / 2;
+  return { x: 10 + col * (colW + 10), y: 10 + row * 45 };
+}
+
+const stageEl = document.getElementById('stage');
+let currentScale = 1;
+function updateStageScale() {
+  const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  currentScale = s > 0 ? s : 1;
+  stageEl.style.transform = `scale(${currentScale})`;
+}
+window.addEventListener('resize', updateStageScale);
+updateStageScale();
+
+function toStageRect(el) {
+  const r = el.getBoundingClientRect();
+  const sr = stageEl.getBoundingClientRect();
+  return {
+    left: (r.left - sr.left) / currentScale,
+    top: (r.top - sr.top) / currentScale,
+    width: r.width / currentScale,
+    height: r.height / currentScale
+  };
+}
+
+function getElementCenter(el) {
+  const r = toStageRect(el);
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function clamp01(t) { return Math.max(0, Math.min(1, t)); }
+function easeInOut(t) {
+  t = clamp01(t);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+function seg(t, t0, t1) { return easeInOut((t - t0) / (t1 - t0)); }
+
+// Deterministic 8.0s timeline
+// 0.0 - 0.5: Idle
+// 0.5 - 1.2: Move cursor to 'Guardian Details' (index 5)
+// 1.2 - 1.4: Hover & grab 'Guardian Details'
+// 1.4 - 2.3: Drag 'Guardian Details' up to index 2 (above Program Preference)
+// 2.3 - 2.6: Drop 'Guardian Details'
+// 2.6 - 3.3: Move cursor to 'Date of Birth' field (index 1)
+// 3.3 - 3.5: Grab 'Date of Birth'
+// 3.5 - 4.4: Drag 'Date of Birth' to index 2 (Mobile Number slot) -> swaps smoothly
+// 4.4 - 4.7: Drop 'Date of Birth'
+// 4.7 - 5.4: Move cursor to 'Include this section in the application' toggle
+// 5.4 - 5.6: Click toggle OFF
+// 5.6 - 6.4: Pause showing hidden section state
+// 6.4 - 6.6: Click toggle ON
+// 6.6 - 7.5: Move cursor back to start (380, 320) for clean loop
+// 7.5 - 8.0: Idle settle
+
+const START_POS = { x: 460, y: 310 };
+
+window.renderAtTime = function(t) {
+  // Reset classes
+  Object.values(secEls).forEach(el => el.classList.remove('hovered', 'dragging'));
+  Object.values(fieldEls).forEach(el => el.classList.remove('hovered', 'dragging'));
+  secPlaceholderEl.style.opacity = 0;
+  fieldPlaceholderEl.style.opacity = 0;
+  clickRingEl.style.opacity = 0;
+
+  // Compute section order
+  // Initial: personal(0), marks(1), program(2), additional(3), finalize(4), guardian(5), photo(6), contact(7)
+  // After t=2.3: guardian moves to index 2 -> [personal, marks, guardian, program, additional, finalize, photo, contact]
+  const secListRect = toStageRect(secListEl);
+  const guardianStart = { x: secListRect.left + 110, y: secListRect.top + 5 * SEC_STEP_Y + 20 };
+  const guardianEnd   = { x: secListRect.left + 110, y: secListRect.top + 2 * SEC_STEP_Y + 20 };
+
+  let secOrder = ['personal', 'marks', 'program', 'additional', 'finalize', 'guardian', 'photo', 'contact'];
+  const dragSecProg = clamp01((t - 1.4) / 0.9);
+  if (t >= 1.85) {
+    secOrder = ['personal', 'marks', 'guardian', 'program', 'additional', 'finalize', 'photo', 'contact'];
+  }
+
+  secOrder.forEach((id, idx) => {
+    const el = secEls[id];
+    if (id === 'guardian' && t >= 1.4 && t < 2.55) return; // positioned by drag
+    const p = getSecPos(idx);
+    el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+  });
+
+  if (t >= 1.4 && t < 2.55) {
+    const el = secEls['guardian'];
+    el.classList.add('dragging');
+    const dy = lerp(5 * SEC_STEP_Y, 2 * SEC_STEP_Y, easeInOut(dragSecProg));
+    const dx = Math.sin(dragSecProg * Math.PI) * 8;
+    const scale = t < 2.35 ? 1.03 : lerp(1.03, 1.0, (t - 2.35) / 0.2);
+    el.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+
+    const phIdx = t < 1.85 ? 5 : 2;
+    const phPos = getSecPos(phIdx);
+    secPlaceholderEl.style.transform = `translate(${phPos.x}px, ${phPos.y}px)`;
+    secPlaceholderEl.style.opacity = 1;
+  } else if (t >= 1.15 && t < 1.4) {
+    secEls['guardian'].classList.add('hovered');
+  }
+
+  // Compute field order
+  // Initial: fullname(0), dob(1), mobile(2), email(3), whatsapp(4), gender(5), localname(6), apaar(7)
+  // After t=3.95: dob moves to index 2 -> [fullname, mobile, dob, email, ...]
+  const fRect = toStageRect(fieldsContainerEl);
+  const dobPos0 = getFieldPos(1);
+  const dobPos2 = getFieldPos(2);
+  const dobStart = { x: fRect.left + dobPos0.x + 90, y: fRect.top + dobPos0.y + 19 };
+  const dobEnd   = { x: fRect.left + dobPos2.x + 90, y: fRect.top + dobPos2.y + 19 };
+
+  let fieldOrder = ['fullname', 'dob', 'mobile', 'email', 'whatsapp', 'gender', 'localname', 'apaar'];
+  const dragFieldProg = clamp01((t - 3.5) / 0.9);
+  if (t >= 3.95) {
+    fieldOrder = ['fullname', 'mobile', 'dob', 'email', 'whatsapp', 'gender', 'localname', 'apaar'];
+  }
+
+  fieldOrder.forEach((id, idx) => {
+    const el = fieldEls[id];
+    if (id === 'dob' && t >= 3.5 && t < 4.65) return;
+    const p = getFieldPos(idx);
+    el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+  });
+
+  if (t >= 3.5 && t < 4.65) {
+    const el = fieldEls['dob'];
+    el.classList.add('dragging');
+    const fx = lerp(dobPos0.x, dobPos2.x, easeInOut(dragFieldProg));
+    const fy = lerp(dobPos0.y, dobPos2.y, easeInOut(dragFieldProg));
+    const scale = t < 4.45 ? 1.03 : lerp(1.03, 1.0, (t - 4.45) / 0.2);
+    el.style.transform = `translate(${fx}px, ${fy}px) scale(${scale})`;
+
+    const phIdx = t < 3.95 ? 1 : 2;
+    const phPos = getFieldPos(phIdx);
+    fieldPlaceholderEl.style.transform = `translate(${phPos.x}px, ${phPos.y}px)`;
+    fieldPlaceholderEl.style.opacity = 1;
+  } else if (t >= 3.25 && t < 3.5) {
+    fieldEls['dob'].classList.add('hovered');
+  }
+
+  // Toggle Section Include state
+  const toggleCenter = getElementCenter(toggleIncludeEl);
+  const isSectionIncluded = !(t >= 5.5 && t < 6.5);
+  if (isSectionIncluded) {
+    toggleIncludeEl.classList.add('on-green');
+    canvasBodyEl.classList.remove('section-disabled');
+    statusPillEl.classList.remove('hidden-state');
+    statusPillEl.textContent = 'Visible to Applicants';
+  } else {
+    toggleIncludeEl.classList.remove('on-green');
+    canvasBodyEl.classList.add('section-disabled');
+    statusPillEl.classList.add('hidden-state');
+    statusPillEl.textContent = 'Hidden from Applicants';
+  }
+
+  // Action badge
+  let badgeText = '';
+  let badgeOpacity = 0;
+  if (t >= 1.1 && t < 2.6) {
+    badgeText = 'Dragging & Reordering Sections';
+    badgeOpacity = t < 1.3 ? (t - 1.1) / 0.2 : (t > 2.4 ? (2.6 - t) / 0.2 : 1);
+  } else if (t >= 3.2 && t < 4.7) {
+    badgeText = 'Dragging & Reordering Form Fields';
+    badgeOpacity = t < 3.4 ? (t - 3.2) / 0.2 : (t > 4.5 ? (4.7 - t) / 0.2 : 1);
+  } else if (t >= 5.2 && t < 6.9) {
+    badgeText = isSectionIncluded ? 'Section Enabled in Application' : 'Section Toggled Off';
+    badgeOpacity = t < 5.4 ? (t - 5.2) / 0.2 : (t > 6.7 ? (6.9 - t) / 0.2 : 1);
+  }
+  actionBadgeEl.textContent = badgeText;
+  actionBadgeEl.style.opacity = clamp01(badgeOpacity);
+  actionBadgeEl.style.transform = `translateX(-50%) translateY(${(1 - clamp01(badgeOpacity)) * 8}px)`;
+
+  // Cursor path
+  let cx = START_POS.x, cy = START_POS.y;
+  let cursorScale = 1;
+
+  if (t < 0.5) {
+    cx = START_POS.x; cy = START_POS.y;
+  } else if (t < 1.2) {
+    const p = seg(t, 0.5, 1.2);
+    cx = lerp(START_POS.x, guardianStart.x, p);
+    cy = lerp(START_POS.y, guardianStart.y, p);
+  } else if (t < 1.4) {
+    cx = guardianStart.x; cy = guardianStart.y;
+    cursorScale = 0.9;
+  } else if (t < 2.3) {
+    const p = seg(t, 1.4, 2.3);
+    cx = lerp(guardianStart.x, guardianEnd.x, p) + Math.sin(p * Math.PI) * 8;
+    cy = lerp(guardianStart.y, guardianEnd.y, p);
+    cursorScale = 0.9;
+  } else if (t < 2.6) {
+    cx = guardianEnd.x; cy = guardianEnd.y;
+    cursorScale = lerp(0.9, 1.0, (t - 2.3) / 0.3);
+  } else if (t < 3.3) {
+    const p = seg(t, 2.6, 3.3);
+    cx = lerp(guardianEnd.x, dobStart.x, p);
+    cy = lerp(guardianEnd.y, dobStart.y, p);
+  } else if (t < 3.5) {
+    cx = dobStart.x; cy = dobStart.y;
+    cursorScale = 0.9;
+  } else if (t < 4.4) {
+    const p = seg(t, 3.5, 4.4);
+    cx = lerp(dobStart.x, dobEnd.x, p);
+    cy = lerp(dobStart.y, dobEnd.y, p);
+    cursorScale = 0.9;
+  } else if (t < 4.7) {
+    cx = dobEnd.x; cy = dobEnd.y;
+    cursorScale = lerp(0.9, 1.0, (t - 4.4) / 0.3);
+  } else if (t < 5.4) {
+    const p = seg(t, 4.7, 5.4);
+    cx = lerp(dobEnd.x, toggleCenter.x, p);
+    cy = lerp(dobEnd.y, toggleCenter.y, p);
+  } else if (t < 5.65) {
+    cx = toggleCenter.x; cy = toggleCenter.y;
+    const cp = (t - 5.4) / 0.25;
+    cursorScale = cp < 0.5 ? 0.86 : 1.0;
+    clickRingEl.style.left = cx + 'px';
+    clickRingEl.style.top = cy + 'px';
+    clickRingEl.style.opacity = 1 - cp;
+    clickRingEl.style.transform = `translate(-50%, -50%) scale(${0.4 + cp * 1.1})`;
+  } else if (t < 6.4) {
+    cx = toggleCenter.x; cy = toggleCenter.y;
+  } else if (t < 6.65) {
+    cx = toggleCenter.x; cy = toggleCenter.y;
+    const cp = (t - 6.4) / 0.25;
+    cursorScale = cp < 0.5 ? 0.86 : 1.0;
+    clickRingEl.style.left = cx + 'px';
+    clickRingEl.style.top = cy + 'px';
+    clickRingEl.style.opacity = 1 - cp;
+    clickRingEl.style.transform = `translate(-50%, -50%) scale(${0.4 + cp * 1.1})`;
+  } else if (t < 7.5) {
+    const p = seg(t, 6.65, 7.5);
+    cx = lerp(toggleCenter.x, START_POS.x, p);
+    cy = lerp(toggleCenter.y, START_POS.y, p);
+  } else {
+    cx = START_POS.x; cy = START_POS.y;
+  }
+
+  cursorEl.style.transform = `translate(${cx - 5}px, ${cy - 3}px) scale(${cursorScale})`;
+};
+
+// Auto-play loop when opened directly in a browser
+let start = null;
+function loop(ts) {
+  if (window.__HEADLESS_CAPTURE__) return;
+  if (!start) start = ts;
+  const elapsed = ((ts - start) / 1000) % 8.0;
+  window.renderAtTime(elapsed);
+  requestAnimationFrame(loop);
+}
+if (!window.__HEADLESS_CAPTURE__) {
+  requestAnimationFrame(loop);
+} else {
+  window.renderAtTime(0);
+}
+</script>
+</body>
+</html>
