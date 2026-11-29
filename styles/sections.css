@@ -41,7 +41,7 @@
   background-size: 32px 32px; display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .project-image-slot__img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-expo); }
-.project-iframe { width: 100%; height: 100%; border: none; display: block; background: #FFFFFF; }
+.project-iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: block; background: #FFFFFF; }
 .project-block:hover .project-image-slot__img { transform: scale(1.025); }
 .project-image-slot__content { text-align: center; padding: var(--space-5); background: var(--bg-elevated); border: 1px solid var(--border-subtle); max-width: 90%; }
 .project-image-slot__badge { display: inline-block; font-family: var(--font-display); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-2); }
