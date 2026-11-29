@@ -19,8 +19,8 @@
     try { localStorage.setItem('amar-portfolio-theme', theme); } catch (_) {}
   }
 
- let savedTheme = 'dark';
-try { savedTheme = localStorage.getItem('amar-portfolio-theme') || 'dark'; } catch (_) {}
+  let savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem('amar-portfolio-theme') || 'dark'; } catch (_) {}
   applyTheme(savedTheme);
 
   if (themeToggle) {

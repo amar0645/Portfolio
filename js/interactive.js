@@ -255,4 +255,16 @@
       }
     });
   }
+  /* ------------------------------------------------------------------------
+     9. TESTIMONIALS CAROUSEL PAUSE / PLAY TOGGLE
+     ------------------------------------------------------------------------ */
+  const testimonialViewport = document.getElementById('testimonialViewport');
+  const testimonialPauseBtn = document.getElementById('testimonialPauseBtn');
+  if (testimonialViewport && testimonialPauseBtn) {
+    testimonialPauseBtn.addEventListener('click', () => {
+      const paused = testimonialViewport.classList.toggle('is-paused');
+      testimonialPauseBtn.setAttribute('aria-pressed', String(paused));
+      testimonialPauseBtn.textContent = paused ? 'Resume Carousel' : 'Pause Carousel';
+    });
+  }
 })();
