@@ -40,6 +40,10 @@
   background: linear-gradient(to right, var(--border-subtle) 1px, transparent 1px), linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px), var(--bg-elevated);
   background-size: 32px 32px; display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
+.project-image-slot--embed,
+.project-image-slot:has(.project-iframe) {
+  aspect-ratio: 16 / 9;
+}
 .project-image-slot__img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-expo); }
 .project-iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: block; background: #FFFFFF; }
 .project-block:hover .project-image-slot__img { transform: scale(1.025); }
