@@ -170,7 +170,6 @@
     <header class="cs-hero">
       <div class="cs-hero__meta">
         <span class="project-numeral">${project.num}</span>
-        <span class="project-category-tag">${project.category}</span>
       </div>
       <h1 class="cs-title">${project.title}</h1>
       <p class="cs-summary">${project.summary}</p>
